@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teste Socket.IO - Crypto Tracker</title>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+  <h1>Teste Real-time - Abra o console (F12)</h1>
+  <script>
+    const socket = io("http://localhost:3333");
+
+    socket.on("connect", () => {
+      console.log("CONECTADO! ID:", socket.id);
+    });
+
+    socket.on("welcome", (data) => {
+      console.log("Mensagem do servidor:", data);
+    });
+
+    socket.on("pong", (data) => {
+      console.log("Pong recebido em:", new Date().toLocaleTimeString());
+    });
+
+    // Envia um ping a cada 5 segundos
+    setInterval(() => {
+      socket.emit("ping");
+      console.log("Ping enviado...");
+    }, 5000);
+  </script>
+</body>
+</html>
